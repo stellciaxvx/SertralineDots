@@ -61,4 +61,5 @@ hl.env("SERTRALINE_DISTRO_GLYPH", distroGlyphs[distroId] or "\u{f31f}")
 -- HOME relative, so no absolute path is written down
 hl.env("HYPRSHOT_DIR", (os.getenv("HOME") or "") .. "/Pictures/Screenshots/")
 
--- hl.config({ xwayland = { force_zero_scaling = true } })
+-- X11 apps are otherwise drawn at 1x and upscaled, which blurs them at the eDP-1 1.5 scale.
+hl.config({ xwayland = { force_zero_scaling = true } })

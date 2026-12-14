@@ -30,4 +30,6 @@ hl.on("hyprland.start", function()
 		hl.exec_cmd(Local.vpnTeardown)
 	end
 	hl.exec_cmd("hyprctl setcursor sayanouta_linux_cursorpack 26")
+	-- Xft apps render at 1x under force_zero_scaling, so raise the X DPI back to 1.5x.
+	hl.exec_cmd("echo 'Xft.dpi: 144' | xrdb -merge")
 end)
